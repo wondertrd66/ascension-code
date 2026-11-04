@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L'Ascension</title>
+<meta name="theme-color" content="#14233A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="L'Ascension">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --fond: #F6F1E7; --encre: #1B2838; --nuit: #14233A; --orange: #C2541E; --vert: #1C6E62; --gris: #4A5568; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--fond); color: var(--encre);
+    font-family: Lexend, Verdana, sans-serif; font-size: 20px; line-height: 1.6;
+    padding: calc(env(safe-area-inset-top) + 24px) 20px calc(env(safe-area-inset-bottom) + 24px);
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  h1 { margin: 0; font-size: 30px; line-height: 1.25; }
+  .carte { background: #fff; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .ok { color: var(--vert); font-weight: 700; }
+  button {
+    font: inherit; font-weight: 700; min-height: 60px; border: none; border-radius: 16px;
+    background: var(--nuit); color: #fff; padding: 0 20px;
+  }
+  .discret { color: var(--gris); font-size: 17px; }
+  ol { margin: 0; padding-left: 24px; }
+</style>
+</head>
+<body>
+  <svg width="120" height="96" viewBox="0 0 150 120" role="img" aria-label="Logo : montagne avec un drapeau au sommet">
+    <path d="M0 120 L60 30 L85 60 L105 40 L150 120 Z" fill="#14233A"></path>
+    <path d="M60 30 L60 0 L88 9 L60 18" fill="#C2541E"></path>
+  </svg>
+  <h1>L'Ascension</h1>
+
+  <div class="carte" id="installation">
+    <strong>Pour installer l'appli sur l'iPhone</strong>
+    <ol>
+      <li>Ouvre cette page dans Safari.</li>
+      <li>Appuie sur « Partager ».</li>
+      <li>Choisis « Sur l'écran d'accueil ».</li>
+    </ol>
+  </div>
+
+  <div class="carte" id="installee" hidden>
+    <span class="ok">C'est installé. L'appli s'ouvre comme une vraie appli.</span>
+  </div>
+
+  <div class="carte">
+    <strong>Test de la voix</strong>
+    <span class="discret">Vérifie que l'iPhone lit bien les textes en français.</span>
+    <button type="button" id="voix">Écouter un essai</button>
+    <span class="discret" id="voix-info" aria-live="polite"></span>
+  </div>
+
+  <p class="discret">Version de test · Phase 3. Les missions arrivent bientôt.</p>
+
+<script>
+  // Affiche le bon message selon que l'appli est installée ou ouverte dans Safari.
+  const installee = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  document.getElementById("installation").hidden = installee;
+  document.getElementById("installee").hidden = !installee;
+
+  // Test de la synthèse vocale en français, voix lente.
+  document.getElementById("voix").addEventListener("click", () => {
+    const info = document.getElementById("voix-info");
+    if (!("speechSynthesis" in window)) { info.textContent = "La lecture vocale n'est pas disponible sur cet appareil."; return; }
+    const phrase = new SpeechSynthesisUtterance("Bienvenue au camp de base. Ici, on progresse un peu chaque jour.");
+    phrase.lang = "fr-FR";
+    phrase.rate = 0.85;
+    const voixFr = speechSynthesis.getVoices().find((v) => v.lang && v.lang.startsWith("fr"));
+    if (voixFr) phrase.voice = voixFr;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(phrase);
+    info.textContent = voixFr ? "Voix utilisée : " + voixFr.name : "Lecture en cours.";
+  });
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+  }
+</script>
+</body>
+</html>
