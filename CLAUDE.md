@@ -17,10 +17,13 @@ Application web installable (PWA) pour un adolescent de 15 ans multi-DYS et TDA,
 
 ## Accessibilité (DYS / TDA)
 - Police Lexend, texte 20 px minimum, interligne 1,5, aligné à gauche, pas d'italique.
-- Tout texte peut être lu à voix haute (synthèse vocale fr-FR, vitesse réglable).
+- Tout texte peut être lu à voix haute (synthèse vocale fr-FR, voix « Daniel » par défaut, vitesse réglable).
 - Rien à écrire pour répondre : réponses à toucher. Boutons de 56 px minimum.
 - Une idée par écran, sessions de 5 minutes, chrono désactivé par défaut.
 - Chiffres toujours accompagnés d'une représentation visuelle.
+
+## Méthode d'apprentissage
+Toute fonctionnalité pédagogique applique `docs/methode-apprentissage.md` (récupération active, répétition espacée, entrelacement, double codage, exemples guidés, maîtrise avant d'avancer).
 
 ## Documents de conception
 Dans le Projet claude.ai « Application mobile Code de la route pour les DYS & TDAH » : profil, contenu pédagogique, design.

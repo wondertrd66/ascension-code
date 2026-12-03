@@ -74,7 +74,10 @@
     const phrase = new SpeechSynthesisUtterance("Bienvenue au camp de base. Ici, on progresse un peu chaque jour.");
     phrase.lang = "fr-FR";
     phrase.rate = 0.85;
-    const voixFr = speechSynthesis.getVoices().find((v) => v.lang && v.lang.startsWith("fr"));
+    // Voix choisie : Daniel (français). À défaut, la première voix française disponible.
+    const voix = speechSynthesis.getVoices();
+    const voixFr = voix.find((v) => v.name.startsWith("Daniel") && v.lang.startsWith("fr"))
+      || voix.find((v) => v.lang && v.lang.startsWith("fr"));
     if (voixFr) phrase.voice = voixFr;
     speechSynthesis.cancel();
     speechSynthesis.speak(phrase);
