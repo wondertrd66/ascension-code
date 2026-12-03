@@ -1,6 +1,6 @@
 // Service worker : garde l'appli disponible hors connexion.
 // Changer CACHE_VERSION à chaque mise en ligne d'une nouvelle version.
-const CACHE_VERSION = "ascension-v2";
+const CACHE_VERSION = "ascension-v3";
 const APP_SHELL = [
   "./",
   "./index.html",

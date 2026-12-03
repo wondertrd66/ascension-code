@@ -59,6 +59,12 @@
     <span class="discret" id="voix-info" aria-live="polite"></span>
   </div>
 
+  <div class="carte">
+    <strong>Choisir la voix</strong>
+    <span class="discret">Voix françaises installées sur ce téléphone. Touche une voix pour l'écouter et la choisir.</span>
+    <div id="liste-voix" style="display: flex; flex-direction: column; gap: 10px"></div>
+  </div>
+
   <p class="discret">Version de test · Phase 3. Les missions arrivent bientôt.</p>
 
 <script>
@@ -67,22 +73,64 @@
   document.getElementById("installation").hidden = installee;
   document.getElementById("installee").hidden = !installee;
 
-  // Test de la synthèse vocale en français, voix lente.
-  document.getElementById("voix").addEventListener("click", () => {
-    const info = document.getElementById("voix-info");
-    if (!("speechSynthesis" in window)) { info.textContent = "La lecture vocale n'est pas disponible sur cet appareil."; return; }
-    const phrase = new SpeechSynthesisUtterance("Bienvenue au camp de base. Ici, on progresse un peu chaque jour.");
+  // --- Voix ---
+  // Voix par défaut : Daniel. Le choix fait sur ce téléphone est mémorisé.
+  const PHRASE_ESSAI = "Bienvenue au camp de base. Ici, on progresse un peu chaque jour.";
+  const info = document.getElementById("voix-info");
+  const liste = document.getElementById("liste-voix");
+
+  function lireChoix() { try { return localStorage.getItem("voix"); } catch (e) { return null; } }
+  function ecrireChoix(nom) { try { localStorage.setItem("voix", nom); } catch (e) {} }
+
+  function voixFrancaises() {
+    return speechSynthesis.getVoices().filter((v) => v.lang && v.lang.startsWith("fr"));
+  }
+
+  function voixChoisie() {
+    const fr = voixFrancaises();
+    const nom = lireChoix();
+    return fr.find((v) => v.name === nom)
+      || fr.find((v) => v.name.startsWith("Daniel"))
+      || fr[0];
+  }
+
+  function parler(voix) {
+    const phrase = new SpeechSynthesisUtterance(PHRASE_ESSAI);
     phrase.lang = "fr-FR";
     phrase.rate = 0.85;
-    // Voix choisie : Daniel (français). À défaut, la première voix française disponible.
-    const voix = speechSynthesis.getVoices();
-    const voixFr = voix.find((v) => v.name.startsWith("Daniel") && v.lang.startsWith("fr"))
-      || voix.find((v) => v.lang && v.lang.startsWith("fr"));
-    if (voixFr) phrase.voice = voixFr;
+    if (voix) phrase.voice = voix;
     speechSynthesis.cancel();
     speechSynthesis.speak(phrase);
-    info.textContent = voixFr ? "Voix utilisée : " + voixFr.name : "Lecture en cours.";
-  });
+    info.textContent = voix ? "Voix utilisée : " + voix.name : "Lecture en cours.";
+  }
+
+  function afficherVoix() {
+    const fr = voixFrancaises();
+    const choisie = voixChoisie();
+    liste.replaceChildren();
+    if (fr.length === 0) {
+      liste.textContent = "Aucune voix française trouvée pour l'instant.";
+      return;
+    }
+    fr.forEach((v) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = v.name + (choisie && v.name === choisie.name ? " ✓" : "");
+      b.setAttribute("aria-pressed", String(!!choisie && v.name === choisie.name));
+      if (!(choisie && v.name === choisie.name)) { b.style.background = "#fff"; b.style.color = "#14233A"; b.style.border = "2px solid #14233A"; }
+      b.addEventListener("click", () => { ecrireChoix(v.name); afficherVoix(); parler(v); });
+      liste.appendChild(b);
+    });
+  }
+
+  if ("speechSynthesis" in window) {
+    afficherVoix();
+    // Sur iPhone, la liste des voix arrive parfois après le chargement de la page.
+    speechSynthesis.addEventListener("voiceschanged", afficherVoix);
+    document.getElementById("voix").addEventListener("click", () => parler(voixChoisie()));
+  } else {
+    info.textContent = "La lecture vocale n'est pas disponible sur cet appareil.";
+  }
 
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js");
