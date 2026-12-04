@@ -1,9 +1,12 @@
 // Service worker : garde l'appli disponible hors connexion.
 // Changer CACHE_VERSION à chaque mise en ligne d'une nouvelle version.
-const CACHE_VERSION = "ascension-v3";
+const CACHE_VERSION = "ascension-v4";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./app.css",
+  "./app.js",
+  "./contenu/camp1.json",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
@@ -32,8 +35,10 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     fetch(event.request)
       .then((response) => {
-        const copy = response.clone();
-        caches.open(CACHE_VERSION).then((cache) => cache.put(event.request, copy));
+        if (response.status === 200) {
+          const copy = response.clone();
+          caches.open(CACHE_VERSION).then((cache) => cache.put(event.request, copy)).catch(() => {});
+        }
         return response;
       })
       .catch(() => caches.match(event.request).then((r) => r || caches.match("./index.html")))
