@@ -1,0 +1,115 @@
+{
+  "id": "camp1",
+  "titre": "La mécanique et les équipements",
+  "guide": "Rivet",
+  "intro": "Bienvenue au garage. Ici, tu apprends ce que tout conducteur doit savoir sur son véhicule.",
+  "missions": [
+    {
+      "id": "1.1",
+      "titre": "Les voyants du tableau de bord",
+      "accroche": "Le tableau de bord, c'est le premier outil de diagnostic.",
+      "decouverte": [
+        { "texte": "Les voyants donnent l'état du véhicule. Leur couleur dit l'urgence.", "image": "Tableau de bord avec voyants allumés" },
+        { "texte": "Rouge = danger. Tu t'arrêtes dès que c'est possible, en sécurité.", "dire": "Rouge égale danger. Tu t'arrêtes dès que c'est possible, en sécurité.", "image": "Voyant rouge" },
+        { "texte": "Orange = anomalie. Tu fais vérifier rapidement.", "dire": "Orange égale anomalie. Tu fais vérifier rapidement.", "image": "Voyant orange" },
+        { "texte": "Vert = fonction en marche. Le bleu indique les feux de route.", "dire": "Vert égale fonction en marche. Le bleu indique les feux de route.", "image": "Voyants vert et bleu" }
+      ],
+      "memo": { "texte": "Rouge = stop, orange = prudence, vert = ok.", "dire": "Comme un feu tricolore : rouge égale stop, orange égale prudence, vert égale ok.", "image": "Feu tricolore" },
+      "questions": [
+        { "id": "1.1-q1", "question": "Un voyant rouge s'allume pendant que tu roules. Que fais-tu ?", "choix": ["Je continue jusqu'à destination", "Je m'arrête dès que possible, en sécurité"], "bonne": 1, "correction": "Rouge = danger. Continuer peut casser le moteur ou être dangereux.", "correction_dire": "Rouge égale danger. Continuer peut casser le moteur ou être dangereux." },
+        { "id": "1.1-q2", "question": "Un voyant orange s'allume. Ça veut dire :", "choix": ["Il y a une anomalie à faire vérifier", "Tout fonctionne normalement"], "bonne": 0, "correction": "Orange = anomalie. Pas d'arrêt immédiat, mais vérification rapide.", "correction_dire": "Orange égale anomalie. Pas d'arrêt immédiat, mais une vérification rapide." },
+        { "id": "1.1-q3", "question": "Un voyant bleu est allumé. Quels feux sont allumés ?", "choix": ["Les feux de croisement", "Les feux de route"], "bonne": 1, "correction": "Le bleu, c'est toujours les feux de route." }
+      ]
+    },
+    {
+      "id": "1.2",
+      "titre": "Les feux",
+      "accroche": "Les feux servent à voir, et surtout à être vu.",
+      "decouverte": [
+        { "texte": "Feux de croisement : la nuit, et le jour quand il pleut ou qu'on voit mal. Ils éclairent sans éblouir.", "image": "Voiture la nuit en ville" },
+        { "texte": "Feux de route : la nuit, hors agglomération, quand personne n'est devant ni en face.", "image": "Route de campagne la nuit, personne devant" },
+        { "texte": "Quelqu'un arrive en face ou roule devant toi ? Tu repasses en feux de croisement.", "image": "Voiture qui arrive en face" },
+        { "texte": "Feu brouillard arrière : seulement par brouillard ou neige. Sous la pluie, il éblouirait le véhicule derrière.", "image": "Brouillard épais" }
+      ],
+      "memo": { "texte": "Croisement = je croise du monde. Route = route vide. Brouillard arrière = brouillard ou neige uniquement.", "dire": "Croisement : je croise du monde. Route : la route est vide. Brouillard arrière : brouillard ou neige uniquement.", "image": "Trois icônes de feux" },
+      "questions": [
+        { "id": "1.2-q1", "question": "La nuit, une voiture arrive en face. Tu utilises :", "choix": ["Les feux de route", "Les feux de croisement"], "bonne": 1, "correction": "Les feux de route éblouiraient le conducteur d'en face." },
+        { "id": "1.2-q2", "question": "Il pleut fort. Tu peux allumer le feu brouillard arrière ?", "choix": ["Oui", "Non"], "bonne": 1, "correction": "Le feu brouillard arrière, c'est seulement par brouillard ou neige." },
+        { "id": "1.2-q3", "question": "La nuit, sur une route de campagne vide, tu peux utiliser :", "choix": ["Les feux de route", "Uniquement les feux de position"], "bonne": 0, "correction": "Route vide la nuit = feux de route. Les feux de position seuls n'éclairent pas assez pour rouler.", "correction_dire": "Route vide la nuit : feux de route. Les feux de position seuls n'éclairent pas assez pour rouler." }
+      ]
+    },
+    {
+      "id": "1.3",
+      "titre": "Les pneus",
+      "accroche": "Les pneus, c'est le seul contact entre le véhicule et la route.",
+      "decouverte": [
+        { "texte": "Le pneu tient le véhicule sur la route. Usé, il accroche moins.", "image": "Gros plan d'un pneu" },
+        { "texte": "Les témoins d'usure sont de petits blocs dans les rainures. Pneu usé jusqu'à eux = à changer.", "dire": "Les témoins d'usure sont de petits blocs dans les rainures. Si le pneu est usé jusqu'à eux, il faut le changer.", "image": "Rainures avec témoin d'usure" },
+        { "texte": "Minimum légal : 1,6 mm de profondeur. Moins que l'épaisseur d'une pièce.", "dire": "Minimum légal : un virgule six millimètre de profondeur. Moins que l'épaisseur d'une pièce.", "image": "Pièce de 1 euro à côté d'une rainure" },
+        { "texte": "Pression vérifiée environ une fois par mois, pneus froids.", "image": "Manomètre de station-service" }
+      ],
+      "memo": { "texte": "Sous-gonflé = moins d'adhérence, usure rapide, plus de consommation.", "dire": "Un pneu sous-gonflé, c'est moins d'adhérence, une usure rapide et plus de consommation.", "image": "Pneu sous-gonflé" },
+      "questions": [
+        { "id": "1.3-q1", "question": "Quand vérifie-t-on la pression des pneus ?", "choix": ["Pneus froids", "Après un long trajet"], "bonne": 0, "correction": "Pneu chaud = pression plus haute = mesure fausse.", "correction_dire": "Quand le pneu est chaud, la pression monte, donc la mesure est fausse." },
+        { "id": "1.3-q2", "question": "À quoi servent les témoins d'usure ?", "choix": ["À savoir quand changer le pneu", "À mesurer la vitesse"], "bonne": 0, "correction": "Usé jusqu'aux témoins = pneu à changer.", "correction_dire": "Usé jusqu'aux témoins, le pneu est à changer." },
+        { "id": "1.3-q3", "question": "Un pneu sous-gonflé :", "choix": ["Fait faire des économies", "Augmente les risques et la consommation"], "bonne": 1, "correction": "Il chauffe, s'use vite et peut éclater." }
+      ]
+    },
+    {
+      "id": "1.4",
+      "titre": "Sous le capot",
+      "accroche": "On ouvre le capot. Je te montre ce qu'on contrôle.",
+      "decouverte": [
+        { "texte": "On contrôle 4 niveaux : huile moteur, liquide de refroidissement, liquide de frein, lave-glace.", "dire": "On contrôle quatre niveaux : l'huile moteur, le liquide de refroidissement, le liquide de frein et le lave-glace.", "image": "Compartiment moteur avec 4 bouchons repérés" },
+        { "texte": "Huile moteur : véhicule à plat, moteur arrêté. Niveau entre MIN et MAX.", "dire": "Huile moteur : le véhicule est à plat, moteur arrêté. Le niveau doit être entre le mini et le maxi.", "image": "Jauge d'huile MIN et MAX" },
+        { "texte": "Liquide de refroidissement : jamais ouvert moteur chaud. Risque de brûlure.", "dire": "Liquide de refroidissement : on ne l'ouvre jamais quand le moteur est chaud. Risque de brûlure.", "image": "Bouchon du vase d'expansion, pictogramme danger" },
+        { "texte": "Liquide de frein : s'il baisse, fuite possible ou freins usés. Vérification rapide.", "dire": "Liquide de frein : s'il baisse, il y a peut-être une fuite ou des freins usés. On fait vérifier rapidement.", "image": "Bocal de liquide de frein" }
+      ],
+      "memo": { "texte": "Huile : à plat, moteur arrêté, entre MIN et MAX.", "dire": "Huile : à plat, moteur arrêté, entre le mini et le maxi.", "image": "Jauge" },
+      "questions": [
+        { "id": "1.4-q1", "question": "Pour contrôler l'huile, le véhicule doit être :", "choix": ["À plat, moteur arrêté", "Moteur tournant, dans une pente"], "bonne": 0, "correction": "En pente ou moteur tournant, la mesure est fausse." },
+        { "id": "1.4-q2", "question": "Moteur chaud : tu peux ouvrir le bouchon du liquide de refroidissement ?", "choix": ["Oui", "Non"], "bonne": 1, "correction": "Le liquide sous pression peut gicler et brûler. On attend." },
+        { "id": "1.4-q3", "question": "Le niveau de liquide de frein baisse. Que fais-tu ?", "choix": ["Rien, c'est normal", "Je fais vérifier les freins"], "bonne": 1, "correction": "Fuite ou usure : c'est une question de sécurité.", "correction_dire": "Ça peut être une fuite ou de l'usure : c'est une question de sécurité." }
+      ]
+    },
+    {
+      "id": "1.5",
+      "titre": "Les aides à la conduite",
+      "accroche": "Les véhicules récents ont des assistants. Le pilote reste toi.",
+      "decouverte": [
+        { "texte": "Limiteur de vitesse : tu fixes une vitesse maximale. Le véhicule ne la dépasse pas.", "image": "Commande au volant avec compteur" },
+        { "texte": "Régulateur de vitesse : le véhicule garde seul la vitesse choisie.", "image": "Autoroute" },
+        { "texte": "Alerte de franchissement de ligne : alerte si tu sors de ta voie sans clignotant.", "image": "Roue sur une ligne blanche, alerte" },
+        { "texte": "Freinage d'urgence automatique : le véhicule peut freiner seul avant un choc.", "image": "Véhicule qui freine devant un obstacle" }
+      ],
+      "memo": { "texte": "Les aides aident. Le responsable, c'est toujours le conducteur.", "dire": "Les aides aident. Le responsable, c'est toujours le conducteur. Comme l'ordinateur de plongée : il aide, mais c'est toi qui gères ta plongée.", "image": "Rivet qui pointe le poste de conduite" },
+      "questions": [
+        { "id": "1.5-q1", "question": "Le limiteur de vitesse sert à :", "choix": ["Ne pas dépasser une vitesse choisie", "Freiner à ta place"], "bonne": 0, "correction": "Limiteur = vitesse maximum. Régulateur = vitesse constante.", "correction_dire": "Le limiteur, c'est une vitesse maximum. Le régulateur, c'est une vitesse constante." },
+        { "id": "1.5-q2", "question": "Le véhicule a un freinage d'urgence automatique. Tu peux regarder ton téléphone ?", "choix": ["Oui, il freine seul", "Non, c'est toujours moi le responsable"], "bonne": 1, "correction": "Les aides ne remplacent pas ton attention. Et le téléphone en main au volant est interdit." },
+        { "id": "1.5-q3", "question": "Le régulateur de vitesse :", "choix": ["Garde la vitesse choisie", "Change de voie tout seul"], "bonne": 0, "correction": "Il maintient la vitesse, c'est tout. Tu gardes le contrôle." }
+      ]
+    },
+    {
+      "id": "1.6",
+      "titre": "Les véhicules électriques",
+      "accroche": "Pas de moteur thermique. D'autres réflexes à avoir.",
+      "decouverte": [
+        { "texte": "Un véhicule électrique roule sur batterie. On le recharge sur une borne ou une prise adaptée.", "image": "Véhicule branché à une borne" },
+        { "texte": "À basse vitesse, il fait très peu de bruit. Les piétons ne l'entendent pas toujours.", "image": "Piéton de dos, véhicule électrique derrière" },
+        { "texte": "Quand tu lèves le pied, il ralentit et recharge un peu la batterie : c'est le freinage régénératif.", "image": "Flèche de la roue vers la batterie" }
+      ],
+      "memo": { "texte": "Électrique = silencieux = vigilance piétons.", "dire": "Électrique, donc silencieux, donc vigilance avec les piétons.", "image": "Piéton avec point d'interrogation" },
+      "questions": [
+        { "id": "1.6-q1", "question": "Pourquoi être vigilant avec les piétons en véhicule électrique ?", "choix": ["Il va plus vite", "Il fait peu de bruit à basse vitesse"], "bonne": 1, "correction": "Les piétons risquent de ne pas t'entendre arriver." },
+        { "id": "1.6-q2", "question": "Quand tu lèves le pied en véhicule électrique :", "choix": ["La batterie se recharge un peu", "Le moteur s'arrête définitivement"], "bonne": 0, "correction": "C'est le freinage régénératif : le ralentissement recharge la batterie." }
+      ]
+    }
+  ],
+  "phrases": {
+    "bonne_reponse": ["Bien vu.", "Exact.", "C'est ça.", "Validé."],
+    "pas_tout_a_fait": ["Pas tout à fait.", "Presque. Regarde l'explication."],
+    "mission_validee": "Mission validée.",
+    "defi_intro": "Huit questions. Montre ce que tu as appris.",
+    "camp_valide": "Camp un validé. Bien joué."
+  }
+}
